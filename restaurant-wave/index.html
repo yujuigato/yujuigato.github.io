@@ -1,0 +1,331 @@
+<title>餐飲造浪 作業流程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 版面：標頭＋一張完整流程圖，圖下面的章節按圖上的位置逐項說明。圖的形狀：圓角框＝一個步驟，菱形＝要判斷的問題，虛線框＝先不處理 */
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --ink:#16232b; --muted:#566670; --line:#c9d5da;
+  --accent:#0f6b73; --accent-soft:#e0f0f1; --accent-ink:#0b4f55;
+  --still:#7a8791; --still-soft:#eef1f3;
+  --warn:#9a5b00; --warn-soft:#fbefd9; --bad:#a63d3d; --bad-soft:#f7e4e4;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11181d; --surface:#192229; --ink:#e5edf0; --muted:#9bafb9; --line:#33444f;
+  --accent:#58c1c9; --accent-soft:#16363a; --accent-ink:#8fdce2;
+  --still:#8a9aa4; --still-soft:#1f2b33;
+  --warn:#f0bd6a; --warn-soft:#3a2d14; --bad:#e08a8a; --bad-soft:#3a1f1f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11181d; --surface:#192229; --ink:#e5edf0; --muted:#9bafb9; --line:#33444f;
+  --accent:#58c1c9; --accent-soft:#16363a; --accent-ink:#8fdce2;
+  --still:#8a9aa4; --still-soft:#1f2b33;
+  --warn:#f0bd6a; --warn-soft:#3a2d14; --bad:#e08a8a; --bad-soft:#3a1f1f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 72px}
+main{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1{font-size:clamp(28px,4.2vw,38px);line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 8px;text-wrap:balance}
+h3{font-size:16.5px;margin:0 0 4px}
+p{margin:0}
+ul,ol{margin:0;padding-left:22px}
+li{margin:4px 0}
+.lead{font-size:17px;color:var(--muted);}
+.say{color:var(--muted);margin-bottom:16px}
+.small{font-size:14px;color:var(--muted)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;min-width:0}
+.gloss b{display:block;font-size:15.5px;margin-bottom:2px}
+
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px}
+.scroll{overflow-x:auto}
+figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+svg.flow{display:block;width:100%;height:auto;color:var(--ink)}
+svg text{font-family:var(--font);font-size:14px;fill:currentColor}
+svg .b{font-weight:700;font-size:15px}
+svg .s{font-size:12.5px;fill:var(--muted)}
+svg .c{text-anchor:middle}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.6}
+svg .main{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+svg .ask{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.8}
+svg .stop{fill:var(--still-soft);stroke:var(--still);stroke-width:1.6;stroke-dasharray:6 4}
+svg .grp{fill:none;stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 4}
+svg .ln{stroke:var(--muted);stroke-width:1.7;fill:none}
+svg marker path{fill:var(--muted)}
+svg .tag{fill:var(--accent-ink);font-size:12.5px;font-weight:700}
+svg .band{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.panel h3{margin-bottom:8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:480px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+.chain{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.chain .top{padding:10px 14px;background:var(--accent-soft);color:var(--accent-ink);font-size:14px;font-weight:500}
+.chain .row{display:grid;grid-template-columns:92px 84px minmax(0,1fr);gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:14px}
+.chain .d{color:var(--muted);font-variant-numeric:tabular-nums}
+.chain .k{font-weight:700}.chain .k.p{color:var(--accent-ink)}.chain .k.r{color:var(--bad)}.chain .k.a{color:var(--muted)}
+@media (max-width:560px){.chain .row{grid-template-columns:minmax(0,1fr);gap:0}}
+
+.summary{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:20px 36px;align-items:center;margin-top:14px}
+@media (max-width:760px){.summary{grid-template-columns:minmax(0,1fr)}}
+svg.pie{display:block;width:100%;height:auto;color:var(--ink)}
+svg.pie text{font-family:var(--font);font-size:13px;fill:currentColor}
+svg.pie .s{fill:var(--muted)}
+svg.pie .c{text-anchor:middle}
+svg.pie .b2{font-weight:700;font-size:14px;fill:var(--bg)}
+svg.pie path[class^="sl-"]{stroke:var(--bg);stroke-width:2}
+.sl-a{fill:var(--accent)}.sl-r1{fill:var(--bad)}.sl-r2{fill:var(--warn)}.sl-r3{fill:var(--still)}.sl-r4{fill:var(--muted)}
+svg.pie .brk{fill:none;stroke:var(--muted);stroke-width:2}
+.a{background:var(--accent)}.r1{background:var(--bad)}.r2{background:var(--warn)}.r3{background:var(--still)}.r4{background:var(--muted)}
+.why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.why li{margin:0;display:flex;gap:10px;align-items:baseline}
+.why li.sub{padding-left:18px}
+.why li.grp{margin-top:2px}
+.why i{flex:none;display:inline-block;width:12px;height:12px;border-radius:3px;transform:translateY(1px)}
+.why b{font-weight:700}
+
+.warn{background:var(--warn-soft);border:1px solid var(--warn);border-radius:12px;padding:18px 22px}
+.warn ul{margin-top:8px}.warn li{margin:6px 0;font-size:15px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker>
+</defs></svg>
+
+<main>
+<header class="head">
+  <h1>餐飲造浪 作業流程</h1>
+  <p class="lead">名單裡有 664 家餐飲客戶（原本 672 家，扣掉 8 家已併入總公司的分公司、分店）。其中 483 家，系統先替每一家準備一張「小抄」給業務打電話前看：這家公司是什麼樣的、之前跟我們談過什麼、現在談到哪、電話裡可以怎麼開口。另外 181 家公司狀況有疑慮，先請業務確認，暫不做小抄。下面一張圖畫出小抄是怎麼做出來的。</p>
+  <div class="summary">
+      <svg class="pie" viewBox="0 0 400 350" role="img" aria-label="664 家客戶：483 家有小抄；181 家先確認，其中公司可能已不營運 60、老客私田 56、可能不是餐飲 53、同時符合兩項 12"><path class="sl-a" d="M200 175 L200.0 55.0 A120 120 0 1 1 81.2 192.0 Z"/><path class="sl-r1" d="M200 175 L81.2 192.0 A120 120 0 0 1 90.7 125.4 Z"/><path class="sl-r2" d="M200 175 L90.7 125.4 A120 120 0 0 1 130.8 77.0 Z"/><path class="sl-r3" d="M200 175 L130.8 77.0 A120 120 0 0 1 186.4 55.8 Z"/><path class="sl-r4" d="M200 175 L186.4 55.8 A120 120 0 0 1 200.0 55.0 Z"/><text class="c b2" x="250" y="214">有小抄</text><text class="c b2" x="250" y="234">483 家</text><text class="c b2" x="112" y="167">60</text><text class="c b2" x="132" y="123">56</text><text class="c b2" x="168" y="97">53</text><path class="brk" d="M69.3 193.7 A132 132 0 0 1 200.0 43.0"/><text class="s" x="91" y="81" style="text-anchor:end">先確認 181 家</text></svg>
+      <ul class="why">
+        <li><i class="a"></i><span><b>有小抄 483 家（72.7%）</b><br>通過檢查，每家做一張小抄</span></li>
+        <li class="grp"><span><b>先確認 181 家（27.3%）</b>，不做小抄，原因如下：</span></li>
+        <li class="sub"><i class="r1"></i><span><b>公司可能已不營運 60 家（9.0%）</b><br>登記顯示解散、廢止、停業，或日報寫到已結束營業</span></li>
+        <li class="sub"><i class="r2"></i><span><b>老客私田 56 家（8.4%）</b><br>CRM 經營狀況為「老客私田」，依 2026-11-11 的指示不做小抄</span></li>
+        <li class="sub"><i class="r3"></i><span><b>可能不是餐飲 53 家（8.0%）</b><br>104 簡介與公司登記的營業項目都不是餐飲</span></li>
+        <li class="sub"><i class="r4"></i><span><b>同時符合兩項 12 家（1.8%）</b><br>以上原因有兩項同時成立</span></li>
+      </ul>
+    </div>
+  <p class="small" style="margin-top:8px">資料更新到 2026-11-23。日報、問卷、需求單只看最近一年。</p>
+  <div class="gloss">
+    <div><b>日報</b>業務每次聯絡客戶後寫下的紀錄，例如「已初訪，預計下週提案」。</div>
+    <div><b>PASS 單（需求單）</b>客戶表達需求時，業務開給同事跟進的單，上面有客戶的需求、痛點與下一步。</div>
+    <div><b>話術</b>打電話時可以照著說的開場白與問題，放在小抄裡。小抄的正式名稱是「話術清單」。</div>
+  </div>
+</header>
+
+<section>
+  <h2>整體流程圖</h2>
+  <p class="say">由左往右看：資料先整理，再逐家檢查，通過的依互動情況做出三種話術，最後合成小抄。上方的虛線框是不做小抄、先請業務確認的客戶。</p>
+  <figure>
+    <div class="scroll"><svg class="flow" viewBox="0 0 1480 790" style="min-width:1300px" role="img" aria-label="餐飲造浪完整流程：資料來源經整理（刪掉沒用的、AI 濃縮、依日期排列並標出走到哪）後，逐家檢查公司是否營業且為餐飲業，有疑慮的 181 家進先確認清單；沒問題的依是否重點客戶與近一年有無互動，分為人工潤飾 14 家、電話版 300 家、自動初稿 169 家，電話版的開場依走到哪與最近發生的事選擇，三種話術加上推薦文章與活動合成話術清單 483 家；下方是資料每次更新的步驟">
+      <!-- 資料來源 -->
+      <rect class="box" x="10" y="150" width="180" height="300" rx="12"/>
+      <text class="c b" x="100" y="184">資料來源</text>
+      <text class="c" x="100" y="232">業務日報</text><text class="c" x="100" y="268">PASS 單（需求單）</text><text class="c" x="100" y="304">活動報名與問卷</text><text class="c" x="100" y="340">公司登記資料</text><text class="c" x="100" y="376">104 簡介與網路資料</text>
+      <line class="ln" x1="190" y1="300" x2="226" y2="300" marker-end="url(#ah)"/><text class="c s" x="208" y="288">抓取</text>
+
+      <!-- 整理 -->
+      <rect class="grp" x="230" y="104" width="210" height="386" rx="14"/>
+      <text class="c b" x="335" y="130">整理成前因後果</text>
+      <rect class="box" x="250" y="150" width="170" height="64" rx="10"/><text class="c b" x="335" y="178">刪掉沒用的</text><text class="c s" x="335" y="199">聯絡不上、重複的</text>
+      <line class="ln" x1="335" y1="214" x2="335" y2="246" marker-end="url(#ah)"/>
+      <rect class="box" x="250" y="250" width="170" height="64" rx="10"/><text class="c b" x="335" y="278">AI 濃縮</text><text class="c s" x="335" y="299">長日報改成一句話</text>
+      <line class="ln" x1="335" y1="314" x2="335" y2="346" marker-end="url(#ah)"/>
+      <rect class="main" x="250" y="350" width="170" height="64" rx="10"/><text class="c b" x="335" y="378">依日期排列</text><text class="c s" x="335" y="399">再加一行「走到哪」</text>
+      <line class="ln" x1="440" y1="300" x2="466" y2="300" marker-end="url(#ah)"/>
+
+      <!-- 檢查 -->
+      <polygon class="ask" points="560,230 650,300 560,370 470,300"/>
+      <text class="c" x="560" y="296">公司還在營業？</text><text class="c" x="560" y="316">是餐飲業？</text>
+      <text class="c s" x="560" y="396">也排除 CRM 標為</text><text class="c s" x="560" y="414">「老客私田」的客戶</text>
+      <line class="ln" x1="560" y1="230" x2="560" y2="134" marker-end="url(#ah)"/><text class="s" x="570" y="190">有疑慮</text>
+      <rect class="stop" x="470" y="50" width="180" height="82" rx="12"/><text class="c b" x="560" y="80">先確認清單</text><text class="c" x="560" y="102">181 家</text><text class="c s" x="560" y="122">不做話術，請業務確認</text>
+
+      <!-- 重點客戶？ -->
+      <line class="ln" x1="650" y1="300" x2="696" y2="300" marker-end="url(#ah)"/><text class="c s" x="673" y="288">沒問題</text>
+      <polygon class="ask" points="800,235 900,300 800,365 700,300"/>
+      <text class="c" x="800" y="296">重點客戶，且已有</text><text class="c" x="800" y="316">手寫話術？</text>
+      <line class="ln" x1="800" y1="235" x2="800" y2="144" marker-end="url(#ah)"/><text class="s" x="810" y="198">是</text>
+      <rect class="main" x="710" y="60" width="180" height="82" rx="12"/><text class="c b" x="800" y="90">人工潤飾　14 家</text><text class="c s" x="800" y="112">專人逐家寫好</text><text class="c s" x="800" y="130">內容固定</text>
+
+      <!-- 有互動？ -->
+      <line class="ln" x1="900" y1="300" x2="946" y2="300" marker-end="url(#ah)"/><text class="c s" x="923" y="288">否</text>
+      <polygon class="ask" points="1040,235 1130,300 1040,365 950,300"/>
+      <text class="c" x="1040" y="296">近一年有跟客戶</text><text class="c" x="1040" y="316">互動過嗎？</text>
+      <line class="ln" x1="1040" y1="235" x2="1040" y2="144" marker-end="url(#ah)"/><text class="s" x="1050" y="198">沒有</text>
+      <rect class="box" x="950" y="60" width="180" height="82" rx="12"/><text class="c b" x="1040" y="90">自動初稿　169 家</text><text class="c s" x="1040" y="112">用範本加客戶資料</text><text class="c s" x="1040" y="130">組出</text>
+      <line class="ln" x1="1040" y1="365" x2="1040" y2="416" marker-end="url(#ah)"/><text class="s" x="1050" y="396">有</text>
+      <rect class="main" x="940" y="420" width="200" height="74" rx="12"/><text class="c b" x="1040" y="450">電話版　300 家</text><text class="c s" x="1040" y="472">從已知的事開口，問現在怎麼做</text>
+
+      <!-- 走到哪 -->
+      <line class="ln" x1="335" y1="490" x2="335" y2="538" marker-end="url(#ah)"/><text class="s" x="345" y="520">判斷</text>
+      <rect class="main" x="230" y="540" width="460" height="132" rx="12"/>
+      <text class="b" x="248" y="568">走到哪了</text><text class="s" x="330" y="568">（只看日報與需求單，活動報名不算）</text>
+      <text x="248" y="598">進行中 51｜已拒絕 48｜停滯 21</text>
+      <text x="248" y="622">拒絕後重啟 7｜僅活動報名 8</text>
+      <text class="s" x="248" y="650">最後一次是拒絕→已拒絕；超過 90 天沒聯絡→停滯</text>
+      <line class="ln" x1="690" y1="606" x2="896" y2="606" marker-end="url(#ah)"/><text class="c s" x="793" y="594">決定要不要</text><text class="c s" x="793" y="628">承接上次聯繫</text>
+
+      <!-- 開場 -->
+      <line class="ln" x1="1040" y1="494" x2="1040" y2="526" marker-end="url(#ah)"/>
+      <rect class="box" x="900" y="530" width="290" height="190" rx="12"/>
+      <text class="b" x="916" y="558">電話版開場，找第一個符合的</text>
+      <text class="s" x="916" y="588">1 近半年有需求單，之後沒被拒絕</text>
+      <text class="s" x="916" y="612">2 停滯或已拒絕：承接上次聯繫</text>
+      <text class="s" x="916" y="636">3 查得到旗下品牌</text>
+      <text class="s" x="916" y="660">4 最近 60 天報名過活動</text>
+      <text class="s" x="916" y="684">5 依經營型態，或直接說「為什麼問」</text>
+
+      <!-- 合成小抄 -->
+      <path class="ln" d="M800 60 V30 H1370 V246" marker-end="url(#ah)"/>
+      <path class="ln" d="M1040 60 V30"/>
+      <path class="ln" d="M1140 457 H1330 V356" marker-end="url(#ah)"/>
+      <rect class="main" x="1270" y="250" width="200" height="104" rx="12"/><text class="c b" x="1370" y="284">話術清單（小抄）</text><text class="c" x="1370" y="308">483 家</text><text class="c s" x="1370" y="330">每家一張，業務直接用</text>
+      <rect class="box" x="1250" y="540" width="220" height="130" rx="12"/>
+      <text class="c b" x="1360" y="568">推薦文章與活動</text><text class="c s" x="1360" y="594">依客戶在意的議題打分，</text><text class="c s" x="1360" y="614">分高的先推（各最多 2 個）；</text><text class="c s" x="1360" y="634">電話版本身不主動推</text>
+      <path class="ln" d="M1410 540 V356" marker-end="url(#ah)"/>
+
+      <!-- 更新 -->
+      <rect class="band" x="10" y="724" width="1460" height="56" rx="10"/>
+      <text class="tag" x="26" y="757">資料每次怎麼更新</text>
+      <text x="196" y="757">每晚 22:00 自動整理新日報</text>
+      <line class="ln" x1="420" y1="752" x2="456" y2="752" marker-end="url(#ah)"/>
+      <text x="466" y="757">人工更新需求單（約 35 分）</text>
+      <line class="ln" x1="690" y1="752" x2="726" y2="752" marker-end="url(#ah)"/>
+      <text x="736" y="757">人工重跑造浪名單（約 1 分鐘）</text>
+      <line class="ln" x1="990" y1="752" x2="1026" y2="752" marker-end="url(#ah)"/>
+      <text x="1036" y="757">得到新的小抄，舊版先備份</text>
+    </svg></div>
+    <figcaption>家數是 2026-11-23 的結果。「走到哪了」的家數合計 135 家，是 483 家中近一年有任何紀錄的客戶（含只有活動報名的 8 家）；其餘 348 家近一年沒有紀錄。</figcaption>
+  </figure>
+</section>
+
+<section class="narrow">
+  <h2>圖上各步驟的說明</h2>
+  <p class="say">按圖上由左到右的順序，補充每一步在做什麼。</p>
+  <div class="two">
+    <div class="panel">
+      <h3>① 整理成前因後果</h3>
+      <ul>
+        <li><b>刪掉沒用的：</b>電話沒接通、只寄邀請信、單純問候都不放；客戶說不要而且講了原因的會留下，標「拒絕」。同一件事被記兩次、轉單通知，只留一筆。</li>
+        <li><b>AI 濃縮：</b>超過 50 字的日報改寫成一句話。送給 AI 之前已先去掉電話、Email 與地址；濃縮後的數字必須在原文出現，否則改用原文截短。需求單只留等級、需求、痛點、競品與下一步。</li>
+        <li><b>依日期排列：</b>從最舊排到最新，同一場活動的多個梯次合成一行，不限筆數，最近一年都留。</li>
+      </ul>
+    </div>
+    <div class="chain" aria-label="前因後果範例">
+      <div class="top">▶ 走到哪：提案 → 需求單 → 提案 → 報名活動 → 拒絕｜已拒絕（2026-05-27），之後沒有新的聯絡</div>
+      <div class="row"><span class="d">2025-12-03</span><span class="k">日報</span><span>已調研完成，預計下週進行高階提案。</span></div>
+      <div class="row"><span class="d">2025-12-03</span><span class="k p">需求單</span><span>想汰換 ERP，希望做成本精算；痛點是人工核帳費時；比較對象：千奧。</span></div>
+      <div class="row"><span class="d">2026-04-16</span><span class="k a">活動</span><span>鼎新年會，兩位報名（課長、經理），沒填問卷。</span></div>
+      <div class="row"><span class="d">2026-05-27</span><span class="k r">日報（拒絕）</span><span>方案要改太多現有流程，金額也偏高，暫不使用。</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">② 走到哪了：五種結果</h3>
+  <p class="say" style="margin-bottom:10px">看這家客戶最後一次日報或需求單：</p>
+  <div class="tbl"><table>
+    <tr><th>結果</th><th>家數</th><th>怎麼判斷</th></tr>
+    <tr><td>已拒絕</td><td class="n">48</td><td>最後一次是客戶拒絕（日報類型為拒絕，或內容寫明決定用別家）</td></tr>
+    <tr><td>拒絕後重啟</td><td class="n">7</td><td>曾拒絕，之後仍有日報或需求單。可能是客戶重新有意願，也可能只是業務持續追蹤，系統分不出來，請看內容判斷</td></tr>
+    <tr><td>停滯</td><td class="n">21</td><td>最後一次聯絡超過 90 天</td></tr>
+    <tr><td>進行中</td><td class="n">51</td><td>90 天內有聯絡</td></tr>
+    <tr><td>僅活動報名</td><td class="n">8</td><td>近一年只報名過活動，沒有業務聯絡過</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:28px">③ 逐家檢查</h3>
+  <p class="say" style="margin-bottom:10px">181 家放在「先確認公司狀態」分頁，附上原因，請業務確認後再決定要不要跟進。</p>
+  <div class="tbl"><table>
+    <tr><th>為什麼先不做小抄</th><th>家數</th><th>說明</th></tr>
+    <tr><td>公司可能已不營運</td><td class="n">60</td><td>公司登記顯示解散、廢止或停業，或日報寫到公司已結束營業</td></tr>
+    <tr><td>老客私田</td><td class="n">56</td><td>在 CRM 裡屬於「老客私田」，依 2026-11-11 的指示不放進小抄</td></tr>
+    <tr><td>可能不是餐飲業</td><td class="n">53</td><td>104 簡介與公司登記的營業項目都不是餐飲</td></tr>
+    <tr><td>同時符合兩項</td><td class="n">12</td><td>以上原因中有兩項同時成立</td></tr>
+  </table></div>
+  <p class="small" style="margin-top:8px">日報寫到的停業，有時指的是客戶的股東公司或其中一個品牌，不一定是客戶本身，所以這是「待確認」，不是「排除」。</p>
+
+  <h3 style="margin-top:28px">④ 三種話術</h3>
+  <div class="tbl"><table>
+    <tr><th>種類</th><th>家數</th><th>給誰</th><th>怎麼做</th></tr>
+    <tr><td>人工潤飾</td><td class="n">14</td><td>重點客戶（談到有進展的商機）</td><td>專人逐家手寫，內容固定</td></tr>
+    <tr><td>電話版</td><td class="n">300</td><td>近一年有互動：有日報、問卷、需求單，或曾購買、有進行中的商機</td><td>先說一件已知的事，再用「不少餐飲業者提到…」帶出問題，問「是系統直接掌握，還是另外用 Excel 或其他工具」，不假設客戶有痛點；不主動推文章與活動</td></tr>
+    <tr><td>自動初稿</td><td class="n">169</td><td>近一年完全沒互動的陌生開發</td><td>用範本加客戶資料組出：切入、問題、推薦文章與活動</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:28px">⑤ 電話版開場怎麼選</h3>
+  <p class="say" style="margin-bottom:10px">圖上那個清單由上往下找，第一個符合的就用：</p>
+  <div class="tbl"><table>
+    <tr><th>順序</th><th>符合的情況</th><th>開場白</th></tr>
+    <tr><td>1</td><td>近半年有需求單，而且之後客戶沒有拒絕</td><td>「您 5 月有跟我們提到『…』的需求。」</td></tr>
+    <tr><td>2</td><td>客戶停滯或已拒絕，而且之後沒有更新的活動</td><td>「5 月我們同事有跟貴公司聊過系統規劃的事，後來有沒有什麼新的變化？」只說某月聊過，不提拒絕的原因</td></tr>
+    <tr><td>3</td><td>查得到旗下品牌</td><td>「了解到貴集團旗下有多個品牌，像是…」</td></tr>
+    <tr><td>4</td><td>最近 60 天內報名過活動</td><td>「10/7 的活動貴公司有同仁報名，不知道當天有沒有順利出席？」</td></tr>
+    <tr><td>5</td><td>以上都沒有</td><td>依經營型態（連鎖、直營、跨通路）開場；型態不明就直接說「為什麼問」</td></tr>
+  </table></div>
+  <p class="small" style="margin-top:8px">需求單的內容整理在「前因後果」那一欄，不寫進話術本文。客戶已拒絕時，小抄的提醒欄也會寫明不主動推方案。</p>
+
+  <h3 style="margin-top:28px">⑥ 推薦文章與活動</h3>
+  <p class="say" style="margin-bottom:10px">先挑出這家客戶最可能在意的兩個議題（例如排班、庫存、成本、資安），照議題找，像打分數，分高的先推。</p>
+  <div class="two">
+    <div class="panel">
+      <h3>文章（最多 2 篇）</h3>
+      <ul>
+        <li>議題對得上的加分。</li>
+        <li>案例的經營型態跟客戶相同的加分，不同的扣分；連鎖客戶不會看到直營品牌的案例。</li>
+        <li>案例品牌就是客戶自己，或日報已提過的，直接不推。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>活動（最多 2 場）</h3>
+      <ul>
+        <li>目前有 6 個活動納入規則，每個活動限定適合的客戶階段。</li>
+        <li>日報提到 AI、資安、備料或庫存，就分別加分給 AI、資安、食安與供應鏈活動。</li>
+        <li>已參加過的不再推；客戶已表示不參加的不主動推薦。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">⑦ 小抄上有什麼</h3>
+  <div class="two">
+    <div class="panel">
+      <ul>
+        <li><b>這家公司是什麼樣的：</b>經營型態、門市數、集團關係、現在用什麼系統、有哪些競爭對手。</li>
+        <li><b>之前發生過什麼：</b>前因後果，最上面一行是「走到哪了」。</li>
+        <li><b>電話裡怎麼說：</b>話術，分成開場、為什麼問、要問的問題。</li>
+        <li><b>先確認的事：</b>通話前業務要先留意的提醒。</li>
+        <li><b>可推薦的文章與活動。</b></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>跟進的順序</h3>
+      <div class="tbl"><table>
+        <tr><th>順序</th><th>代表什麼</th><th>家數</th></tr>
+        <tr><td>1</td><td>談到有進展的商機</td><td class="n">15</td></tr>
+        <tr><td>2</td><td>新聞或簡介顯示在展店、擴產、上市櫃</td><td class="n">28</td></tr>
+        <tr><td>3</td><td>剛開始有興趣，或已經是鼎新客戶</td><td class="n">18</td></tr>
+        <tr><td>4</td><td>經營型態已經查清楚</td><td class="n">83</td></tr>
+        <tr><td>5</td><td>經營型態還不確定</td><td class="n">339</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="warn narrow">
+  <h2>使用時要注意</h2>
+  <ul>
+    <li>小抄大多是自動產生的，除了 14 家手寫的，沒有人逐家看過。通話前請確認這家公司和資料裡寫的是同一家。</li>
+    <li>約 77%（373 家）客戶的經營型態「待確認」，因為小型業者在網路上查不到店數與加盟資料，由業務通話時確認。</li>
+    <li>「走到哪了」是系統依日報的內容與用字判斷，可能判錯。日報原文才是準的，AI 濃縮的一句話請不要當成客戶說的原話。</li>
+    <li>「聊過系統規劃」是通用的說法，不一定貼合當次實際談的主題，可以依實際情況調整。</li>
+    <li>推薦活動只有 6 個寫在規則裡，有新活動要手動加。</li>
+    <li>公司登記、行業查核、型態判斷這次沒有更新，用的是 11 月初以前的資料。</li>
+  </ul>
+</section>
+</main>
