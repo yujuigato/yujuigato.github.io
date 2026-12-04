@@ -103,6 +103,35 @@
     .step-num{width:30px;height:30px;font-size:.8rem;}
   }
 </style>
+<style>
+/* 舊版瀏覽器（例如 WPS 內建瀏覽器）的排版備援；新版瀏覽器不會套用 */
+@supports not (display:grid){
+.card-grid{display:flex !important;flex-wrap:wrap;margin-left:-8px;margin-right:-8px;margin-bottom:-16px}
+.card-grid>*{box-sizing:border-box;margin:0 8px 16px;flex:1 1 0;min-width:180px}
+@media (max-width:700px){.card-grid>*{flex:none;width:calc(100% - 16px)}}
+.stat-grid{display:flex !important;flex-wrap:wrap;margin-left:-8px;margin-right:-8px;margin-bottom:-16px}
+.stat-grid>*{box-sizing:border-box;margin:0 8px 16px;flex:1 1 0;min-width:180px}
+@media (max-width:700px){.stat-grid>*{flex:none;width:calc(100% - 16px)}}
+.challenge-grid{display:flex !important;flex-wrap:wrap;margin-left:-7px;margin-right:-7px;margin-bottom:-14px}
+.challenge-grid>*{box-sizing:border-box;margin:0 7px 14px;width:calc(33.33% - 14px)}
+@media (max-width:700px){.challenge-grid>*{flex:none;width:calc(100% - 14px)}}
+.tech-grid{display:flex !important;flex-wrap:wrap;margin-left:-6px;margin-right:-6px;margin-bottom:-12px}
+.tech-grid>*{box-sizing:border-box;margin:0 6px 12px;width:calc(25% - 12px)}
+@media (max-width:700px){.tech-grid>*{flex:none;width:calc(100% - 12px)}}
+.mini{display:flex !important;flex-wrap:wrap;margin-left:-4px;margin-right:-4px;margin-bottom:-8px}
+.mini>*{box-sizing:border-box;margin:0 4px 8px;width:calc(25% - 8px)}
+@media (max-width:700px){.mini>*{flex:none;width:calc(100% - 8px)}}
+div[style*="grid-template-columns"]{display:flex !important;flex-wrap:wrap;margin-left:-4px;margin-right:-4px;margin-bottom:-8px}
+div[style*="grid-template-columns"]>*{box-sizing:border-box;margin:0 4px 8px;width:calc(25% - 8px)}
+@media (max-width:700px){div[style*="grid-template-columns"]>*{flex:none;width:calc(100% - 8px)}}
+header::before{top:0;right:0;bottom:0;left:0}
+.tech-pills>*{margin:0 5px 10px}
+.hero-stats>*{margin:0 20px}
+.step>*+*{margin-left:20px}
+.tech-item>*+*{margin-left:12px}
+.funnel-row>*+*{margin-left:12px}
+}
+</style>
 </head>
 <body>
 <a href="https://yujuigato.github.io/" class="corner-link">🔗 作品集首頁</a>
