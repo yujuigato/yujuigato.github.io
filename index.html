@@ -367,7 +367,7 @@
     </ul>
     <div class="exp-cat">AI 銷售決策與推薦</div>
     <ul>
-      <li><strong>AiGP 卡關商機分析系統</strong>：每日自動分析 CRM 停滯商機，以 Gemini 2.5 Pro 多執行緒平行處理生成個人化業務話術與活動邀約推薦；評估 <strong>RAG</strong> 與 Fine-tuning 後選擇 Prompt Engineering——客戶痛點/需求/洞察已結構化存在 CRM，可直接組進 prompt 不需向量資料庫，且業務規則變動速度使 Fine-tuning 難以跟上。<br><strong>成果</strong>：每日處理數百筆商機、數分鐘完成，卡關商機識別率達 97%</li>
+      <li><strong>AiGP 卡關商機分析系統</strong>：每日自動分析 CRM 停滯商機，以 Gemini 2.5 Pro 多執行緒平行處理生成個人化業務話術與活動邀約推薦；評估 <strong>RAG</strong> 與 Fine-tuning 後選擇 Prompt Engineering——客戶痛點/需求/洞察已結構化存在 CRM，可直接組進 prompt 不需向量資料庫，且業務規則變動速度使 Fine-tuning 難以跟上。<br><strong>成果</strong>：每日處理數百筆商機、數分鐘完成，97% 的分析商機配到推薦活動（2026-06-11 執行結果）</li>
       <li><strong>高價值客戶商機推薦系統</strong>：整合業務拜訪日報、問卷萃取的 L1–L7 痛點/需求資料、商機等級三大訊號，設計五維度加權評分（商機等級 ×2、觸及最深 L 層級 ×1.5、跨來源痛點相似度 ×1、近期活躍度 ×1、時近性 ×1）識別有互動但尚未建立商機的潛在客戶，其中跨來源一致性比對日報與問卷的痛點描述，過濾單方面訊號、確認真實需求。<br><strong>成果</strong>：以回溯測試搭配 Precision@K 與 Lift 曲線驗證推薦成效，達 3 倍以上 Lift（推薦名單轉換率為隨機挑選的 3 倍），並依業務員產生個人化推薦名單</li>
       <li><strong>痛點相似比對系統</strong>：以 <strong>RAG</strong>（Retrieval-Augmented Generation）架構設計 Retrieve→Rerank→Generate 三階段管道——Stage 1 以字元 n-gram TF-IDF 從千餘筆知識庫檢索出前 100 名候選，Stage 2 依行業/職能加權重排至前 20 名，Stage 3 由 Gemini LLM 逐一語意評分；並設計三層 fallback（ID 比對→名稱比對→LLM 推斷）補齊客戶缺漏的行業標記，覆蓋率由 66.8% 提升至 92.5%；發現「對照舊人工標記的命中率」本身是顆粒度不對等、會失真的評估指標，改以分數級距分層抽樣供人工審核。<br><strong>成果</strong>：完成數百筆日報比對；以歷史資料反查驗證，修正了評估方法本身的系統性偏誤，而非直接採信表面偏低、具誤導性的命中率數字</li>
     </ul>
