@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爬蟲排程與版控平台｜Scraper Orchestration Platform</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root{--primary:#2563eb;--primary-light:#eff6ff;--success:#059669;--warning:#d97706;--danger:#dc2626;--bg:#f8fafc;--card:#ffffff;--border:#e2e8f0;--text:#0f172a;--text-muted:#64748b;--text-light:#94a3b8;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
+    header{background:linear-gradient(135deg,#1e293b 0%,#334155 50%,#2563eb 100%);color:white;padding:72px 40px 56px;text-align:center;position:relative;overflow:hidden;}
+    header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+    .hero-tag{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:5px 16px;font-size:.85rem;letter-spacing:.05em;margin-bottom:16px;}
+    header h1{font-size:2.4rem;font-weight:800;margin-bottom:16px;line-height:1.2;}
+    header h1 span{color:#93c5fd;}
+    header .subtitle{font-size:1.1rem;opacity:.85;max-width:680px;margin:0 auto 28px;}
+    .tech-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:32px;}
+    .tech-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:6px 16px;font-size:.85rem;font-weight:500;}
+    .hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(255,255,255,0.2);}
+    .hero-stat .num{font-size:2rem;font-weight:800;}
+    .hero-stat .lbl{font-size:.8rem;opacity:.75;margin-top:2px;}
+    main{max-width:960px;margin:0 auto;padding:48px 24px;}
+    section{margin-bottom:48px;}
+    .section-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:8px;}
+    h2{font-size:1.65rem;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.3;}
+    .section-desc{font-size:1rem;color:var(--text-muted);margin-bottom:24px;max-width:100%;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+    h3{font-size:1.05rem;font-weight:700;margin:0 0 10px;}
+    .did-list{padding-left:20px;font-size:.95rem;color:#374151;}
+    .did-list li{margin-bottom:10px;}
+    .mermaid{background:white;border-radius:10px;padding:20px;margin:12px 0;overflow-x:auto;}
+    .steps{display:flex;flex-direction:column;}
+    .step{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--border);}
+    .step:last-child{border-bottom:none;}
+    .step-left{display:flex;flex-direction:column;align-items:center;min-width:36px;}
+    .step-num{width:32px;height:32px;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;}
+    .step-line{width:2px;background:var(--border);flex:1;min-height:16px;margin-top:6px;}
+    .step:last-child .step-line{display:none;}
+    .step-body h4{font-weight:700;font-size:.95rem;margin-bottom:4px;}
+    .step-body p{font-size:.88rem;color:var(--text-muted);}
+    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;}
+    .stat-card{background:var(--primary-light);border-radius:12px;padding:20px;text-align:center;}
+    .stat-card .number{font-size:1.5rem;font-weight:800;color:var(--primary);}
+    .stat-card .label{font-size:.82rem;color:var(--text-muted);margin-top:4px;}
+    .tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+    .tech-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+    .tech-icon{font-size:1.5rem;flex-shrink:0;}
+    .tech-name{font-weight:700;font-size:.9rem;}
+    .tech-desc{font-size:.8rem;color:var(--text-muted);}
+    footer{text-align:center;padding:40px 24px;color:var(--text-muted);font-size:.85rem;border-top:1px solid var(--border);}
+    footer a{color:var(--primary);text-decoration:none;}
+    .corner-link{
+      position:fixed; top:14px; right:16px; z-index:60;
+      font-size:.78rem; font-weight:700; color:#fff; text-decoration:none;
+      padding:6px 14px; border-radius:99px; background:rgba(15,23,42,0.75);
+      border:1px solid rgba(255,255,255,0.25); backdrop-filter:blur(4px);
+      transition:background .15s;
+    }
+    .corner-link:hover{ background:rgba(15,23,42,0.92); }
+
+  @media(max-width:640px){
+    header{padding:48px 20px 36px;}
+    header h1{font-size:1.7rem;}
+    header .subtitle{font-size:.92rem;}
+    .hero-stats{gap:16px;}
+    .hero-stat .num{font-size:1.5rem;}
+    .tech-pill{font-size:.75rem;padding:4px 10px;}
+    .tech-pills{gap:6px;}
+    main{padding:32px 16px;}
+    h2{font-size:1.3rem;}
+    .tech-grid{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .mermaid{overflow-x:auto;}
+    .step{gap:12px;}
+    .step-num{width:28px;height:28px;font-size:.78rem;}
+  }
+</style>
+</head>
+<body>
+<a href="https://yujuigato.github.io/" class="corner-link">🔗 作品集首頁</a>
+<header>
+  <div class="hero-tag">🐳 Docker × Airflow × GitLab</div>
+  <h1>爬蟲排程與版控平台<br><span>Scraper Orchestration Platform</span></h1>
+  <p class="subtitle">從零建置一套容器化爬蟲排程平台，把原本手動執行的爬蟲改為自動排程、版本控制管理的可維運系統</p>
+  <div class="tech-pills">
+    <span class="tech-pill">Docker / Docker Compose</span>
+    <span class="tech-pill">Apache Airflow</span>
+    <span class="tech-pill">GitLab</span>
+    <span class="tech-pill">Linux</span>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">2 類</div><div class="lbl">容器化爬蟲</div></div>
+    <div class="hero-stat"><div class="num">全自動</div><div class="lbl">排程執行</div></div>
+    <div class="hero-stat"><div class="num">版本控制</div><div class="lbl">程式碼變更可追蹤</div></div>
+  </div>
+</header>
+<main>
+
+<section>
+  <div class="section-label">Overview</div>
+  <h2>做了什麼</h2>
+  <p class="section-desc">爬蟲原本只能在本機手動執行，沒有排程、沒有隔離環境、也沒有版本紀錄。為此建置了一套自動化平台：</p>
+  <div class="card">
+    <ul class="did-list">
+      <li>以 <strong>Docker</strong> 將不同類型的爬蟲（輕量 API 型、需瀏覽器渲染型）分別容器化，各自獨立執行、互不干擾</li>
+      <li>以 <strong>Apache Airflow</strong> 建立排程機制，定時自動觸發爬蟲任務，並設定失敗通知</li>
+      <li>導入 <strong>GitLab</strong> 做版本控制，取代手動上傳檔案，讓程式碼異動有紀錄可查</li>
+      <li>整理成標準化的部署流程，供後續維護與環境重建參考</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Architecture</div>
+  <h2>Airflow 排程架構</h2>
+  <p class="section-desc">採用 Airflow 標準三件式架構：Scheduler 負責依排程觸發任務、Webserver 提供監控介面、Metadata DB 記錄執行歷史。每個爬蟲對應一個 DAG，以 DockerOperator 啟動獨立容器執行，跑完自動清除，失敗則重試並發送通知。</p>
+  <div class="card" style="margin-bottom:24px;">
+    <div class="mermaid">
+flowchart TD
+    A["Airflow Scheduler\n依排程觸發 DAG"] --> B["DAG: scraper-light 任務"]
+    A --> C["DAG: scraper-browser 任務"]
+    B --> D["DockerOperator\n啟動輕量爬蟲容器"]
+    C --> E["DockerOperator\n啟動 Chrome 爬蟲容器"]
+    D --> F["任務完成\n容器自動清除"]
+    E --> F
+    D -.失敗.-> G["自動重試"]
+    E -.失敗.-> G
+    G -.仍失敗.-> H["Email 通知"]
+    I["Metadata DB"] -.記錄執行歷史.-> A
+    J["Webserver\n監控介面"] -.讀取.-> I
+    style A fill:#2563eb,color:#fff
+    style F fill:#059669,color:#fff
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <h4>一個爬蟲對應一個 DAG</h4>
+        <p>每支爬蟲獨立定義排程週期，互不影響；新增爬蟲只需新增一個 DAG 檔案，不需改動既有排程。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <h4>DockerOperator 啟動隔離容器</h4>
+        <p>DAG 觸發時才啟動對應的爬蟲容器，任務結束即自動清除，平時不佔用資源，也避免任務之間互相汙染執行環境。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">3</div></div>
+      <div class="step-body">
+        <h4>失敗重試與通知</h4>
+        <p>任務失敗會依設定自動重試，仍失敗則發送通知，取代過去「要等人發現資料沒更新才知道爬蟲掛了」的被動狀態。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Tech Stack</div>
+  <h2>技術選型</h2>
+  <div class="tech-grid">
+    <div class="tech-item"><div class="tech-icon">🐳</div><div><div class="tech-name">Docker / Docker Compose</div><div class="tech-desc">容器化隔離爬蟲執行環境</div></div></div>
+    <div class="tech-item"><div class="tech-icon">🌬️</div><div><div class="tech-name">Apache Airflow</div><div class="tech-desc">排程觸發與失敗通知</div></div></div>
+    <div class="tech-item"><div class="tech-icon">🦊</div><div><div class="tech-name">GitLab</div><div class="tech-desc">版本控制，取代手動檔案傳輸</div></div></div>
+    <div class="tech-item"><div class="tech-icon">🐘</div><div><div class="tech-name">PostgreSQL</div><div class="tech-desc">Airflow 後端資料庫</div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Results</div>
+  <h2>成果</h2>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="number">2 類</div><div class="label">爬蟲容器化獨立部署</div></div>
+    <div class="stat-card"><div class="number">全自動</div><div class="label">排程執行，免人工介入</div></div>
+    <div class="stat-card"><div class="number">全版控</div><div class="label">程式碼異動可追蹤</div></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <p>爬蟲排程與版控平台 · Scraper Orchestration Platform &nbsp;|&nbsp; Docker · Airflow · GitLab &nbsp;|&nbsp; <a href="https://yujuigato.github.io/">← 回作品集首頁</a></p>
+</footer>
+<script>mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{primaryColor:'#dbeafe',primaryTextColor:'#1e40af',primaryBorderColor:'#93c5fd',lineColor:'#64748b'},flowchart:{curve:'monotoneX'}});</script>
+</body>
+</html>

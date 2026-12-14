@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yu-Jui's Portfolio｜AI × CRM × 業務自動化</title>
+  <style>
+    :root{
+      --bg:#0f172a;--card:#1e293b;--card-hover:#263247;--border:#334155;
+      --text:#f1f5f9;--text-muted:#94a3b8;--text-dim:#64748b;
+      --primary:#60a5fa;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+
+    .hero{
+      padding:80px 24px 64px;text-align:center;
+      background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(96,165,250,0.12) 0%,transparent 70%);
+      border-bottom:1px solid var(--border);
+    }
+    .avatar{width:80px;height:80px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:white;box-shadow:0 0 40px rgba(96,165,250,0.3);}
+    .hero h1{font-size:2rem;font-weight:800;margin-bottom:10px;}
+    .hero h1 span{background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .hero p{font-size:1rem;color:var(--text-muted);max-width:520px;margin:0 auto 28px;}
+    .tag-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px;}
+    .tag{background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.25);border-radius:20px;padding:4px 14px;font-size:.8rem;color:var(--primary);}
+    .stat-row{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;}
+    .stat .num{font-size:1.6rem;font-weight:800;}
+    .stat .lbl{font-size:.75rem;color:var(--text-dim);margin-top:2px;}
+
+    main{max-width:960px;margin:0 auto;padding:48px 24px;}
+    .section-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+    .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:48px;}
+    .project-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px;transition:all .2s ease;position:relative;overflow:hidden;}
+    .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-color);}
+    .project-card:hover{background:var(--card-hover);border-color:#4b5563;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+    .card-icon{font-size:1.8rem;flex-shrink:0;}
+    .card-tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;}
+    .card-tag{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,0.06);color:var(--text-muted);border:1px solid var(--border);}
+    .card-title{font-size:1rem;font-weight:700;line-height:1.3;}
+    .card-subtitle{font-size:.8rem;color:var(--primary);font-weight:600;margin-top:-4px;}
+    .card-desc{font-size:.85rem;color:var(--text-muted);line-height:1.6;flex:1;}
+    .card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);font-size:.78rem;color:var(--text-dim);}
+    .card-link{color:var(--primary);font-weight:600;font-size:.8rem;}
+    .card-link::after{content:' →';}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:48px;}
+    .skill-group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .skill-group h4{font-size:.8rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+    .skill-chips{display:flex;flex-wrap:wrap;gap:6px;}
+    .skill-chip{font-size:.78rem;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text-muted);}
+
+    footer{text-align:center;padding:40px 24px;color:var(--text-dim);font-size:.82rem;border-top:1px solid var(--border);}
+    footer a{color:var(--primary);text-decoration:none;}
+
+    #experience{margin-bottom:48px;}
+    #experience h2{font-size:1.6rem;font-weight:600;margin-bottom:2rem;text-align:center;}
+    .exp-item{border-left:3px solid #7c6fcd;padding:0 0 2rem 1.5rem;margin-bottom:1rem;position:relative;}
+    .exp-item::before{content:'';width:10px;height:10px;background:#7c6fcd;border-radius:50%;position:absolute;left:-6.5px;top:6px;}
+    .exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+    .exp-header h3{font-size:1rem;font-weight:600;margin:0 0 3px 0;}
+    .exp-title{font-size:.85rem;opacity:.7;}
+    .exp-date{font-size:.8rem;opacity:.6;white-space:nowrap;}
+    .exp-desc{font-size:.88rem;opacity:.8;margin-bottom:8px;line-height:1.6;}
+    .exp-cat{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--primary);margin:18px 0 6px;}
+    .exp-cat:first-of-type{margin-top:6px;}
+    .exp-item ul{padding-left:1.1rem;margin-bottom:10px;}
+    .exp-item ul li{font-size:.85rem;opacity:.85;line-height:1.7;margin-bottom:3px;}
+    .exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+    .exp-tags span{font-size:.75rem;padding:2px 10px;border-radius:12px;border:1px solid rgba(124,111,205,.4);color:#a99ee8;}
+  
+  @media(max-width:640px){
+    header{padding:48px 20px 36px;}
+    header h1{font-size:1.7rem;}
+    .subtitle{font-size:.92rem;}
+    main{padding:32px 16px;}
+    h2{font-size:1.3rem;}
+    .card-grid,.skills-grid{grid-template-columns:1fr;}
+    table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="avatar">Y</div>
+  <h1>曾于芮 <span>Resa Tseng</span></h1>
+  <div style="font-size:.9rem;color:var(--text-muted);margin-bottom:12px;letter-spacing:.04em;">資料科學家 · B2B IT 產業 · 台灣</div>
+  <p>以 Python 與 LLM 建構企業業務智慧化系統，從 CRM 資料萃取、AI 痛點分析到自動化輸出作戰地圖。<br>專注將 LLM 落地為 production 系統，服務 B2B 業務團隊的情報分析與自動化決策。<br>7 年以上 AI / Data Science 實戰經驗，橫跨金融業、人力資源平台、企業軟體產業。</p>
+  <div class="tag-row">
+    <span class="tag">Gemini AI</span>
+    <span class="tag">Vertex AI</span>
+    <span class="tag">Claude API</span>
+    <span class="tag">RAG</span>
+    <span class="tag">Python</span>
+    <span class="tag">SQL Server</span>
+    <span class="tag">FastAPI</span>
+    <span class="tag">Streamlit</span>
+    <span class="tag">Prompt Engineering</span>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="num">12</div><div class="lbl">系統專案</div></div>
+    <div class="stat"><div class="num">百萬+</div><div class="lbl">筆資料（單一專案最大處理量）</div></div>
+    <div class="stat"><div class="num">4 個</div><div class="lbl">LLM 應用</div></div>
+    <div class="stat"><div class="num">全自動</div><div class="lbl">端到端流程</div></div>
+  </div>
+  <div style="margin-top:24px;font-size:.85rem;">
+    📧 <a href="mailto:yujuit@gmail.com" style="color:var(--primary);text-decoration:none;">yujuit@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/yujuigato" style="color:var(--primary);text-decoration:none;">GitHub @yujuigato</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/%E4%BA%8E%E8%8A%AE-%E6%9B%BE-48a6a1117/" style="color:var(--primary);text-decoration:none;">LinkedIn</a>
+  </div>
+</div>
+
+<main>
+  <div class="section-label">LLM 痛點與需求萃取</div>
+  <div class="projects">
+
+    <a class="project-card" href="https://yujuigato.github.io/llm-bizlog-report/" style="--accent-color:linear-gradient(90deg,#7c3aed,#2563eb);">
+      <div class="card-top">
+        <div class="card-icon">🧠</div>
+        <div class="card-tags"><span class="card-tag">百萬筆日誌</span><span class="card-tag">5 Phase</span></div>
+      </div>
+      <div class="card-title">業務日誌痛需萃取系統</div>
+      <div class="card-subtitle">Bizlog Pain-Need Extraction Pipeline</div>
+      <div class="card-desc">從百萬筆級業務日誌以 LLM 多階段管道萃取 L1–L7 七層銷售情報，ML 聚類生成痛需熱圖；新增日報彙整分析系統，每日自動增量更新。</div>
+      <div class="card-footer">
+        <span>Gemini 2.5 Flash · Scikit-learn · Plotly</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://yujuigato.github.io/pass-flow-report/" style="--accent-color:linear-gradient(90deg,#2563eb,#10b981);">
+      <div class="card-top">
+        <div class="card-icon">🎫</div>
+        <div class="card-tags"><span class="card-tag">數萬張 PASS 單</span><span class="card-tag">4 張表</span></div>
+      </div>
+      <div class="card-title">PASS 單痛需萃取系統</div>
+      <div class="card-subtitle">PASS Pain-Need Extraction Pipeline</div>
+      <div class="card-desc">把 CRM 電銷轉業務的 PASS 單清理、規則分類並以 LLM 萃取 L1–L7，串接日報、商機、成交，彙整成客戶五階段與四張分析表。</div>
+      <div class="card-footer">
+        <span>SQL · Rules · Gemini · Python</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="/survey-pain-point-analysis/" style="--accent-color:linear-gradient(90deg,#0d9488,#4f46e5);">
+      <div class="card-top">
+        <div class="card-icon">🙋</div>
+        <div class="card-tags"><span class="card-tag">RAG 知識庫</span><span class="card-tag">4 來源整合</span></div>
+      </div>
+      <div class="card-title">問卷痛需萃取系統</div>
+      <div class="card-subtitle">Survey Pain-Need Extraction Pipeline</div>
+      <div class="card-desc">整合活動報名/出席/問卷/身分四大來源，LLM 批次萃取角色與痛點，產出三層結構化知識庫，作為下游話術推薦 agent 的 RAG 檢索層，每日自動更新。</div>
+      <div class="card-footer">
+        <span>RAG · Gemini Flash Lite · Python</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-label">AI 銷售決策與推薦</div>
+  <div class="projects">
+
+    <a class="project-card" href="https://yujuigato.github.io/AiGP-opportunity-coach/" style="--accent-color:linear-gradient(90deg,#2563eb,#7c3aed);">
+      <div class="card-top">
+        <div class="card-icon">🤖</div>
+        <div class="card-tags"><span class="card-tag">Gemini AI</span><span class="card-tag">多執行緒</span></div>
+      </div>
+      <div class="card-title">停滯商機分析系統</div>
+      <div class="card-subtitle">AiGP Opportunity Coach</div>
+      <div class="card-desc">自動分析 CRM 停滯商機，AI 判斷卡關原因、生成個人化業務話術，並依客戶地區推薦最適活動。每日數百筆，數分鐘完成。</div>
+      <div class="card-footer">
+        <span>Gemini 2.5 Pro · Python · SQL Server</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://yujuigato.github.io/customer-opportunity-scorer/" style="--accent-color:linear-gradient(90deg,#059669,#2563eb);">
+      <div class="card-top">
+        <div class="card-icon">📊</div>
+        <div class="card-tags"><span class="card-tag">5 維度評分</span><span class="card-tag">Lift 驗證</span></div>
+      </div>
+      <div class="card-title">高價值客戶商機推薦系統</div>
+      <div class="card-subtitle">Opportunity Recommender</div>
+      <div class="card-desc">整合日報、問卷、商機等級三大訊號，五維度加權評分識別潛在客戶，Precision@K 與 Lift 曲線量化驗證成效。</div>
+      <div class="card-footer">
+        <span>Python · Scikit-learn · SQL Server</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="/pain-point-similarity-matching/" style="--accent-color:linear-gradient(90deg,#7c3aed,#db2777);">
+      <div class="card-top">
+        <div class="card-icon">🔍</div>
+        <div class="card-tags"><span class="card-tag">RAG</span><span class="card-tag">反查驗證</span></div>
+      </div>
+      <div class="card-title">痛點相似比對系統</div>
+      <div class="card-subtitle">Pain-Point Similarity Matching</div>
+      <div class="card-desc">RAG 式 Retrieve→Rerank→Generate 設計：TF-IDF 檢索 → 行業/職能加權重排 → LLM 語意評分，將會議紀錄痛點比對至結構化知識庫，並以歷史資料反查找出評估指標本身的盲點。</div>
+      <div class="card-footer">
+        <span>RAG · TF-IDF · Gemini LLM</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="/restaurant-wave/" style="--accent-color:linear-gradient(90deg,#dc2626,#ea580c);">
+      <div class="card-top">
+        <div class="card-icon">🍽️</div>
+        <div class="card-tags"><span class="card-tag">餐飲業客戶</span><span class="card-tag">話術清單</span></div>
+      </div>
+      <div class="card-title">餐飲客戶話術清單系統</div>
+      <div class="card-subtitle">Restaurant Outreach Cheat-Sheet</div>
+      <div class="card-desc">整合日報、PASS 單、問卷與外部登記資料，逐家檢查公司狀態與行業，替餐飲業客戶以 AI 濃縮互動歷程，生成「走到哪了」判斷與電話話術清單，供電銷人員打電話前使用。</div>
+      <div class="card-footer">
+        <span>Gemini AI · Python · SQL Server</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-label">預測與決策支援</div>
+  <div class="projects">
+
+    <div class="project-card" style="--accent-color:linear-gradient(90deg,#0ea5e9,#2563eb);cursor:default;">
+      <div class="card-top">
+        <div class="card-icon">📈</div>
+        <div class="card-tags"><span class="card-tag">滾動回測</span><span class="card-tag">基準對照</span></div>
+      </div>
+      <div class="card-title">收入預測</div>
+      <div class="card-subtitle">Revenue Forecast（內部專案）</div>
+      <div class="card-desc">盤點商機到立帳的單據鏈路並逐條驗證業務規則，以滾動起點回測未來 6 個月出貨收入預測；自建模型須勝過簡單基準才採用，未穩定勝出時改採基準平均。6 個月合計預測誤差約 5%。</div>
+      <div class="card-footer">
+        <span>Python · SQL</span>
+        <span class="card-link" style="opacity:.6">內部專案</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">資料與內容基礎建設</div>
+  <div class="projects">
+
+    <a class="project-card" href="https://yujuigato.github.io/content-auto-labeling/"style="--accent-color:linear-gradient(90deg,#0891b2,#7c3aed);">
+      <div class="card-top">
+        <div class="card-icon">🏷️</div>
+        <div class="card-tags"><span class="card-tag">FastAPI</span><span class="card-tag">混合式</span></div>
+      </div>
+      <div class="card-title">內容自動標籤系統</div>
+      <div class="card-subtitle">AI Content Auto-Labeling</div>
+      <div class="card-desc">內容自動標籤 + 法人產行業標籤雙子系統。前者由 LLM 語意判斷場景與議題、關鍵字比對產品標籤，混合引擎取長補短；後者整合四大來源自動判定企業行業代號。FastAPI 即時 REST API，自動同步知識庫。</div>
+      <div class="card-footer">
+        <span>Gemini Flash · FastAPI · MySQL</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="/scraper-orchestration-platform/" style="--accent-color:linear-gradient(90deg,#334155,#2563eb);">
+      <div class="card-top">
+        <div class="card-icon">🐳</div>
+        <div class="card-tags"><span class="card-tag">DevOps</span><span class="card-tag">容器化</span></div>
+      </div>
+      <div class="card-title">爬蟲排程與版控平台</div>
+      <div class="card-subtitle">Scraper Orchestration Platform</div>
+      <div class="card-desc">從零建置容器化爬蟲排程平台：Docker 隔離執行環境、Airflow 排程自動觸發、GitLab 版本控制，取代原本手動執行、無版控的作業方式。</div>
+      <div class="card-footer">
+        <span>Docker · Airflow · GitLab</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-label">儀表板與情報看板</div>
+  <div class="projects">
+
+    <a class="project-card" href="https://yujuigato.github.io/crm-dashboard/" style="--accent-color:linear-gradient(90deg,#1d4ed8,#059669);">
+      <div class="card-top">
+        <div class="card-icon">🖥️</div>
+        <div class="card-tags"><span class="card-tag">Streamlit</span><span class="card-tag">內網部署</span></div>
+      </div>
+      <div class="card-title">CRM 智慧查詢儀表板</div>
+      <div class="card-subtitle">Streamlit CRM Dashboard</div>
+      <div class="card-desc">業務主管零 SQL 自助查詢 CRM 資料，多條件篩選即時回傳，一鍵匯出 CSV/Excel，Windows 開機自動啟動。</div>
+      <div class="card-footer">
+        <span>Streamlit · SQL Server · Pandas</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://yujuigato.github.io/google-trends-dashboard/" style="--accent-color:linear-gradient(90deg,#ea580c,#7c3aed);">
+      <div class="card-top">
+        <div class="card-icon">📊</div>
+        <div class="card-tags"><span class="card-tag">每日/每週自動</span><span class="card-tag">3 個看板</span></div>
+      </div>
+      <div class="card-title">業務情報看板群</div>
+      <div class="card-subtitle">Market &amp; Competitive Intelligence</div>
+      <div class="card-desc">總體商業環境熱搜監測、競品負面新聞監控、法規商機訊號偵測，三個看板皆由 Gemini AI 逐則分類，GitHub Pages 全自動發布。</div>
+      <div class="card-footer">
+        <span>Gemini AI · Selenium · GitHub Pages</span>
+        <span class="card-link">查看專案</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-label">Skills</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h4>AI / LLM</h4>
+      <div class="skill-chips">
+        <span class="skill-chip">Gemini 2.5 Pro/Flash</span>
+        <span class="skill-chip">Vertex AI</span>
+        <span class="skill-chip">RAG Pipeline 設計</span>
+        <span class="skill-chip">Prompt Engineering</span>
+        <span class="skill-chip">多執行緒 API</span>
+        <span class="skill-chip">JSON 快取設計</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Backend / API</h4>
+      <div class="skill-chips">
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">FastAPI</span>
+        <span class="skill-chip">Streamlit</span>
+        <span class="skill-chip">SQLAlchemy</span>
+        <span class="skill-chip">pyodbc</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Data</h4>
+      <div class="skill-chips">
+        <span class="skill-chip">SQL Server</span>
+        <span class="skill-chip">MySQL</span>
+        <span class="skill-chip">Pandas</span>
+        <span class="skill-chip">Scikit-learn</span>
+        <span class="skill-chip">Plotly</span>
+        <span class="skill-chip">Causal Inference</span>
+        <span class="skill-chip">Recommender Systems</span>
+        <span class="skill-chip">BERT</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Web / Automation</h4>
+      <div class="skill-chips">
+        <span class="skill-chip">Selenium</span>
+        <span class="skill-chip">BeautifulSoup</span>
+        <span class="skill-chip">Chart.js</span>
+        <span class="skill-chip">GitHub Pages</span>
+        <span class="skill-chip">Windows 排程</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>DevOps / Infra</h4>
+      <div class="skill-chips">
+        <span class="skill-chip">Docker / Docker Compose</span>
+        <span class="skill-chip">Apache Airflow</span>
+        <span class="skill-chip">GitLab</span>
+        <span class="skill-chip">Linux (CentOS)</span>
+        <span class="skill-chip">系統維運</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Experience</div>
+  <div id="experience">
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>鼎新數智股份有限公司</h3>
+        <div class="exp-title">高級管理師（資料科學家）</div>
+      </div>
+      <div class="exp-date">2025/09 ~ Present</div>
+    </div>
+    <div class="exp-cat">LLM 痛點與需求萃取</div>
+    <ul>
+      <li><strong>痛需萃取系統（業務日誌／問卷／PASS 單）</strong>：針對 CRM 三大客戶訊號來源，建立同一套「清理 → 分類 → LLM 萃取 L1–L7 七層痛點與需求 → 公司彙整」架構，產出明細、公司彙整、月度整合與歷史快照等結構化表，每日排程自動增量更新並於失敗時信件通知。<br>① <strong>業務日誌</strong>：以 LLM 多階段管道（Gemini 2.5 Flash, Vertex AI）分析業務日誌，ML 聚類識別法人類型，產出可執行的業務作戰地圖。<br>② <strong>問卷</strong>：整合活動報名、實際出席、問卷作答、聯絡人資訊四大來源，以「公司×活動×年月」組成 session，用 Gemini Flash Lite 批次萃取角色、痛點、需求與購買階段，作為下游話術推薦 agent 的 <strong>RAG</strong> 檢索層；設計三層快取控制大規模 LLM 成本。<br>③ <strong>PASS 單</strong>：清理電銷轉業務的 PASS 單（重複單偵測、轉介套語過濾、範本欄位拆解），規則分類 PASS 類型並以 LLM 萃取 L1–L7，串接日報、商機、成交，彙整成客戶五階段。<br><strong>成果</strong>：日誌分析達百萬筆級資料、十萬家以上企業完成屬性與 L1–L7 情報萃取，平行化處理大幅提速；問卷知識庫涵蓋數千家公司、數萬筆人員明細，供下游 agent 依潛客代號即時查詢；PASS 單數萬張彙整為客戶五階段與四張分析表，三條線皆全自動每日更新</li>
+    </ul>
+    <div class="exp-cat">AI 銷售決策與推薦</div>
+    <ul>
+      <li><strong>停滯商機分析系統</strong>：每日自動分析 CRM 停滯商機，以 Gemini 2.5 Pro 多執行緒平行處理生成個人化業務話術與活動邀約推薦；評估 <strong>RAG</strong> 與 Fine-tuning 後選擇 Prompt Engineering——客戶痛點/需求/洞察已結構化存在 CRM，可直接組進 prompt 不需向量資料庫，且業務規則變動速度使 Fine-tuning 難以跟上。<br><strong>成果</strong>：每日處理數百筆商機、數分鐘完成，97% 的分析商機配到推薦活動（2026-06-11 執行結果）</li>
+      <li><strong>高價值客戶商機推薦系統</strong>：整合業務拜訪日報、問卷萃取的 L1–L7 痛點/需求資料、商機等級三大訊號，設計五維度加權評分（商機等級 ×2、觸及最深 L 層級 ×1.5、跨來源痛點相似度 ×1、近期活躍度 ×1、時近性 ×1）識別有互動但尚未建立商機的潛在客戶，其中跨來源一致性比對日報與問卷的痛點描述，過濾單方面訊號、確認真實需求。<br><strong>成果</strong>：以回溯測試搭配 Precision@K 與 Lift 曲線驗證推薦成效，達 3 倍以上 Lift（推薦名單轉換率為隨機挑選的 3 倍），並依業務員產生個人化推薦名單</li>
+      <li><strong>痛點相似比對系統</strong>：以 <strong>RAG</strong>（Retrieval-Augmented Generation）架構設計 Retrieve→Rerank→Generate 三階段管道——Stage 1 以字元 n-gram TF-IDF 從千餘筆知識庫檢索出前 100 名候選，Stage 2 依行業/職能加權重排至前 20 名，Stage 3 由 Gemini LLM 逐一語意評分；並設計三層 fallback（ID 比對→名稱比對→LLM 推斷）補齊客戶缺漏的行業標記，覆蓋率由 66.8% 提升至 92.5%；發現「對照舊人工標記的命中率」本身是顆粒度不對等、會失真的評估指標，改以分數級距分層抽樣供人工審核。<br><strong>成果</strong>：完成數百筆日報比對；以歷史資料反查驗證，修正了評估方法本身的系統性偏誤，而非直接採信表面偏低、具誤導性的命中率數字</li>
+    </ul>
+    <div class="exp-cat">資料與內容基礎建設</div>
+    <ul>
+      <li><strong>內容自動標籤系統</strong>：結合 Gemini LLM 語意判斷與關鍵字字典的混合式管道，自動生成場景/議題/產品標籤；並整合四大資料來源建立企業行業代號判定系統，皆透過 FastAPI 提供即時 REST API。<br><strong>成果</strong>：六維結構化標籤（場景/議題/產品/產業/職能/階段），標籤與知識庫即時同步</li>
+      <li><strong>爬蟲排程與版控平台</strong>：從零建置容器化爬蟲排程平台，以 Docker 獨立容器化兩種爬蟲類型，Apache Airflow 排程（DockerOperator 啟動隔離容器、失敗自動重試與通知），並導入 GitLab 取代手動檔案上傳做版本控制。<br><strong>成果</strong>：標準化、全自動、零人工介入的排程平台，程式碼異動全程可追蹤，供團隊多人共用</li>
+    </ul>
+    <div class="exp-cat">儀表板與情報看板</div>
+    <ul>
+      <li><strong>CRM 智慧查詢儀表板</strong>：開發 Streamlit 儀表板，使業務主管無需 SQL 即可查詢、多維度篩選與一鍵匯出 CRM 資料，並設定開機自動啟動。<br><strong>成果</strong>：秒級查詢回應，降低業務主管對資料團隊的臨時查詢依賴</li>
+      <li><strong>業務情報看板群</strong>：以 Selenium 每週爬取台灣商業熱搜，建置三個自動化情報看板（總體商業趨勢、競品負面新聞、法規商機訊號），由 Gemini AI 分類彙整為 10 大主題。<br><strong>成果</strong>：全自動更新、零維運成本，成果發布至 GitHub Pages</li>
+    </ul>
+    <div class="exp-cat">預測與決策支援</div>
+    <ul>
+      <li><strong>收入預測</strong>：為預算規劃建立台灣鼎新未來 6 個月的出貨收入預測。先盤點商機、訂單、出貨、退貨到立帳的單據鏈路並逐條驗證業務規則；以 34 個滾動起點回測，調參期與最終測試期分開，自建模型須勝過兩個簡單基準才採用。<br><strong>成果</strong>：回測 2026 年，6 個月合計預測誤差約 5%（單月約 7–8%）；自建模型未穩定勝出時改採基準平均，模型作為樂觀情境參考</li>
+    </ul>
+    <div class="exp-tags">
+      <span>Gemini 2.5 Pro/Flash</span><span>Vertex AI</span><span>Claude API</span><span>RAG</span>
+      <span>Python</span><span>FastAPI</span><span>Streamlit</span><span>SQL Server</span><span>Scikit-learn</span>
+      <span>Docker</span><span>Airflow</span><span>GitLab</span><span>Selenium</span><span>PostgreSQL</span><span>TF-IDF</span>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>永豐商業銀行股份有限公司</h3>
+        <div class="exp-title">數據建模人員</div>
+      </div>
+      <div class="exp-date">2022/07 ~ 2025/06</div>
+    </div>
+    <div class="exp-cat">預測建模與因果推論</div>
+    <ul>
+      <li><strong>帳單分期預測模型</strong>：將標籤限定為經簡訊通路承作，以 PyCaret 比較 13 種模型，以 Recall 與 MCC 為主要指標選出 QDA，並以兩個月樣本外資料驗證，用於優化簡訊行銷的觸及名單。<br><strong>成果</strong>：回測顯示第一次簡訊只需發給評分前約 12% 的客戶，預估發送量與簡訊成本可降低約 88%，名單內承作率為整體的 4–6 倍，並保留約 5–6 成承作客戶</li>
+      <li><strong>因果推論分析</strong>：發現原本的比例比較因只納入次年承作者而高估，改以 PS Matching、IPTW、GRF 與邏輯迴歸估計平均處理效應，檢驗特約商店分期方案與高收益產品採用之間的關係，評估行銷企劃提出的預算增加方案。<br><strong>成果</strong>：估計值皆為負向（ATE −0.35～−0.45），未支持「增加特店分期客戶可提高高收益客源」的假設，供預算規劃參考，提供預算編列決策依據</li>
+    </ul>
+    <div class="exp-cat">客戶分群與標籤</div>
+    <ul>
+      <li><strong>RFM 客戶分群</strong>：比較四分位法、K-means、DBSCAN 三種分群方式，追蹤循環戶 QoQ 分群移動狀況，為高收益產品線標記流失/待喚醒客群。<br><strong>成果</strong>：識別流失客群的移動模式，產出可執行的觸及名單</li>
+      <li><strong>客戶消費分類標籤</strong>：以 BERT 語意相似度從小量標記資料自動擴充初始標籤，並支援業務驅動的重新分類與多標籤輸出。<br><strong>成果</strong>：突破規則式分類的侷限，讓行銷得以依消費行為精準鎖定客群</li>
+    </ul>
+    <div class="exp-tags">
+      <span>Python</span><span>PyCaret</span><span>TensorFlow</span><span>PyTorch</span><span>BERT</span><span>Scikit-learn</span><span>SQL Server</span><span>Causal Inference</span>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>全球華人股份有限公司（1111人力銀行）</h3>
+        <div class="exp-title">副理</div>
+      </div>
+      <div class="exp-date">2021/07 ~ 2022/06</div>
+    </div>
+    <div class="exp-cat">推薦與排序系統</div>
+    <ul>
+      <li><strong>職缺推薦系統</strong>：以 jieba 精準斷詞與 TF-IDF + cosine similarity 建立 content-based 推薦引擎，調整標題與描述的權重比例以捕捉技能相似（而非僅標題相似）的職缺，並納入瀏覽/應徵等求職者行為訊號提升相關性；為處理三百多萬筆全量職缺，在 AWS 上以 LSHForest 近似最近鄰搜尋取代逐筆 cosine similarity 計算。<br><strong>成果</strong>：提升推薦精準度，並讓系統具備處理全量職缺資料集的能力</li>
+      <li><strong>社群文章曝光排序公式</strong>：參考 Hacker News / StackOverflow 的排序邏輯，設計符合公司社群特性的曝光排序公式。<br><strong>成果</strong>：提升新文章的曝光機會，改善內容多樣性</li>
+    </ul>
+    <div class="exp-cat">文字與特徵分析</div>
+    <ul>
+      <li><strong>職缺特徵分析</strong>（PCA、K-means）：從數百筆職缺中萃取雇主需求與職缺特徵的關鍵因子。<br><strong>成果</strong>：提供配對平台欄位設計建議</li>
+      <li><strong>職缺名稱分類</strong>：以停用詞/同義詞/自訂詞典斷詞後計算 TF-IDF，並以 SSE 最佳化分群數 K。<br><strong>成果</strong>：產出最受歡迎產業/職缺的分群文字雲，用於趨勢分析</li>
+    </ul>
+    <div class="exp-tags">
+      <span>Python</span><span>NLP</span><span>TF-IDF</span><span>Recommender System</span><span>PCA</span><span>AWS</span><span>SQL</span><span>R</span><span>Google Analytics</span><span>SimilarWeb</span>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>國立陽明大學</h3>
+        <div class="exp-title">統計分析人員</div>
+      </div>
+      <div class="exp-date">2020/01 ~ 2020/09</div>
+    </div>
+    <ul>
+      <li><strong>中風因子分析</strong>：以無母數分析（Kruskal-Wallis Test、Wilcoxon signed test、Friedman's test）視覺化生化因子隨時間的變化趨勢，及早找出中風高風險的生化指標。<br><strong>成果</strong>：發現數個生化因子在中風前即有明顯偏離正常值</li>
+    </ul>
+    <div class="exp-tags">
+      <span>R</span><span>Python</span><span>SPSS</span><span>Non-parametric Test</span><span>Statistical Analysis</span>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>台北榮民總醫院</h3>
+        <div class="exp-title">研究助理</div>
+      </div>
+      <div class="exp-date">2018/06 ~ 2019/12</div>
+    </div>
+    <div class="exp-cat">臨床研究與診斷模型</div>
+    <ul>
+      <li><strong>失智症回顧研究</strong>：以無母數分析（Kruskal-Wallis Test）、多元邏輯迴歸、ROC 分析，於不同病患嚴重程度分組間建立切點，支援醫師與心理師的臨床診斷。<br><strong>成果</strong>：經臨床主任驗證為可靠的診斷參考依據</li>
+    </ul>
+    <div class="exp-cat">學術發表</div>
+    <ul>
+      <li><strong>2019 年心理師研討會發表</strong>：分析 12 項字彙學習測驗篩選輕度認知障礙與失智症之效用。<br><strong>成果</strong>：於 2019 年心理師研討會發表研究成果</li>
+    </ul>
+    <div class="exp-tags">
+      <span>R</span><span>SPSS</span><span>Logistic Regression</span><span>ROC Analysis</span><span>Non-parametric Test</span>
+    </div>
+  </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>曾于芮 Resa Tseng &nbsp;·&nbsp; 資料科學家</p>
+  <p style="margin-top:6px;">
+    📧 <a href="mailto:yujuit@gmail.com">yujuit@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/yujuigato">GitHub @yujuigato</a>
+    &nbsp;·&nbsp; AI × CRM × 業務自動化
+  </p>
+</footer>
+</body>
+</html>
